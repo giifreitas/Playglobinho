@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario</title>
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<style>
+    body{
+        background: url("https://i.postimg.cc/WbSJLGn6/login.png") no-repeat center center/cover;
+        background-color: black;
+    }
+</style>
+<body>
+    
+   <div class="form-container">
+    <h1>PlayGlobinho</h1>
+    <form action="inicio.html" method="get">
+        <div class="input-group">
+            <label for="email-login">E-mail:</label>
+            <input type="email" id="email-login" name="email-login" required>           
+        </div>
+        <div class="input-group">
+
+            <label for="senha-login">Senha</label>
+            <input type="password" id="senha-login" name="senha-login" required>
+        </div>
+           <button type="submit"  class="submit-btn">Entrar</button>
+        <p>nao tem uma conta? <a href="cadastro.html">Cadastre se aqui</a></p>
+    </form>
+   </div> 
+</body>
+</html>

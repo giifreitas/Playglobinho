@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <title>PlayGlobinho</title>
+    <link rel="icon" href="IMG/png-transparent-logo-television-show-rede-globo-tvtag-others-television-monochrome-black.png" type="image/x-icon" />
+    <style>
+        body {
+            background-color: #003347;
+            margin: 0;
+            padding: 0;
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+
+        header {
+            background-color: #000000;
+            padding: 10px 20px;
+            z-index: 10;
+            position: sticky;
+            top: 0;
+            width: 100%;
+        }
+
+        .titulo-menu {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            color: #ffffff;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+
+        h4 {
+            color: #ffffff;
+            margin: 5px 0;
+            text-align: left;
+            font-size: 16px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            margin: 0;
+            padding: 0;
+            gap: 15px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #ffffff;
+            font-weight: bold;
+        }
+
+        nav ul li a:hover {
+            color: #797c7e;
+        }
+
+        .assine-btn {
+            background-color: #00a2ff;
+            color: white;
+            padding: 10px 20px;
+            justify-content: space-between;
+            font-weight: bold;
+            border-radius: 5px;
+            text-decoration: none;
+            text-align: center;
+            margin-left: 1000px;
+        }
+
+        .assine-btn:hover {
+            background-color: #7cd0df;
+        }
+
+        .tabelacriancas {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: calc(100vh - 70px);
+            position: relative;
+        }
+
+        .tabelacriancas img {
+            width: 60%;
+            height: auto;
+            object-fit: cover;
+        }
+
+        .miraculos-texto {
+            position: absolute;
+            top: 40%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 36px;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+            z-index: 10;
+        }
+
+        .miraculos-textoo {
+            position: absolute;
+            top: 55%;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+            z-index: 10;
+        }
+
+        .tabelatemporada {
+            width: 100%;
+            table-layout: fixed; 
+            border-spacing: 10px;
+            padding: 20px;
+            margin-top: 0;
+        }
+
+        .tabelatemporada td {
+            vertical-align: top;
+            text-align: left; 
+            padding: 5px;
+        }
+
+        .tabelatemporada img {
+            width: 100%; 
+            height: auto;
+            border-radius: 8px;
+            object-fit: cover;
+            display: block;
+            transition: border 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .tabelatemporada img:hover {
+            border-color: white; 
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="titulo-menu">
+            <h1>playglobinho | </h1>
+            <nav>
+                <ul>
+                    <li><a href="inicio.html">Inicio</a></li>
+                    <li><a href="agora.html">Agora</a></li>
+                    <li><a href="meuplayglobinho.html">Meu Playglobinho</a></li>
+                    <li><a href="catalogo.html">Catalogo</a></li>
+                    <li><a href="assine.html">Assine</a></li>
+                </ul>
+                    </nav>
+                    <a href="assine.html" class="assine-btn">Assine Já</a>
+        </div>
+    </header>
+
+    <div class="tabelacriancas">
+        <img src="IMG/Design sem nome (1).png" alt="Arca de Noé" />
+        <div class="miraculos-texto">Miraculos</div>
+        <div class="miraculos-textoo">
+            Miraculous Ladybug segue Marinette e Adrien, que se tornam Ladybug e Cat Noir para defender Paris de vilões. Eles têm poderes mágicos, mas não sabem as identidades um do outro. A série mistura ação, magia e romance.
+        </div>
+    </div>
+
+    <table class="tabelatemporada">
+        <tr>
+            <td>
+                <h4>1. Rainha Malvada</h4>
+                <img src="IMG/1ep.png" alt="1" />
+            </td>
+            <td>
+                <h4>2. O Mapa Secreto</h4>
+                <img src="IMG/2ep.png" alt="2" />
+            </td>
+            <td>
+                <h4>3. O Terno Roubado</h4>
+                <img src="IMG/3ep.png" alt="3" />
+            </td>
+            <td>
+                <h4>4. O Encontro de Miraculos</h4>
+                <img src="IMG/4ep.png" alt="4" />
+            </td>
+            <td>
+                <h4>5. Cat em Perigo</h4>
+                <img src="IMG/5ep.png" alt="5" />
+            </td>
+            <td>
+                <h4>6. Em Busca do Amor</h4>
+                <img src="IMG/6ep.png" alt="6" />
+            </td>
+        </tr>
+    </table>
+</body>
+</html>

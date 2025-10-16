@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>PlayGlobinho</title>
+    <link rel="icon" href="IMG/png-transparent-logo-television-show-rede-globo-tvtag-others-television-monochrome-black.png" type="image/x-icon"/>
+    <style>
+       body {
+            background-color: #003347;
+            margin: 0;
+            padding: 0;
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+        }
+
+        header {
+            background-color: #000000;
+            padding: 10px 20px;
+            
+        }
+
+        .titulo-menu {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            color: #ffffff;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            margin: 0;
+            padding: 0;
+            gap: 15px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #ffffff;
+            font-weight: bold;
+        }
+
+        nav ul li a:hover {
+            color: #797c7e;
+        }
+
+        .carrossel { 
+      width: 1100px; 
+      height: 650px; 
+      margin: 0 auto 40px auto; 
+      position: relative; 
+      overflow: hidden; 
+      border-radius: 4px; 
+      box-shadow: 0 4px 10px #00a2ff;
+    }
+    input[type="radio"] { 
+      display: none; 
+    }
+    .slides { 
+      display: flex; 
+      width: 500%; 
+      height: 100%; 
+      transition: transform 0.5s ease; 
+    }
+    .slide { 
+      width: 20%; 
+      flex-shrink: 0; 
+    }
+    .slide img { 
+      width: 100%; 
+      height: 100%; 
+
+      object-fit: cover; 
+      object-position: center; 
+    }
+    #s1:checked ~ .slides { 
+      transform: translateX(0%); 
+    }
+    #s2:checked ~ .slides { 
+      transform: translateX(-20%); 
+    }
+    #s3:checked ~ .slides { 
+      transform: translateX(-40%); 
+    }
+    #s4:checked ~ .slides { 
+      transform: translateX(-60%); 
+    }
+    .navegacao { 
+      position: absolute; 
+      bottom: 10px; 
+      left: 50%; 
+      transform: translateX(-50%); 
+      display: flex; 
+      gap: 8px; 
+    }
+    .navegacao label { 
+      width: 12px; 
+      height: 12px; 
+      border-radius: 50%; 
+      background: rgba(255,255,255,0.453); 
+      cursor: pointer; 
+      transition: 0.3s; 
+      box-shadow: 0 0 3px rgba(0,0,0,0.5); 
+    }
+    #s1:checked ~ .navegacao label[for="s1"], 
+    #s2:checked ~ .navegacao label[for="s2"], 
+    #s3:checked ~ .navegacao label[for="s3"], 
+    #s4:checked ~ .navegacao label[for="s4"] { 
+      background: #fff; 
+    }
+        .tabelas-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            padding: 30px;
+            flex-wrap: wrap;
+        }
+
+        table {
+            color: white;
+            background-color: #333333; 
+            font-weight: 600;
+            border-radius: 10px;
+            padding: 20px;
+            width: 300px;
+            border: 1px solid #444444; 
+            text-align: center;
+        }
+
+        table ul {
+            padding-left: 20px;
+        }
+
+        table td {
+            padding: 10px 0;
+        }
+
+        button {
+            color: #121212; 
+            background-color: #ffffff; 
+            border-radius: 5px;
+            padding: 12px 20px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background-color: #7cd0df;
+            transform: scale(1.05);
+        }
+
+        h2 {
+            color: white;
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        footer {
+            background-color: #000000;
+            color: #ffffff;
+            text-align: center;
+            padding: 20px 10px;
+            margin-top: 40px;
+            font-size: 14px;
+            border-top: 1px solid #333;
+        }
+
+        footer a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 0 5px;
+        }
+
+        footer a:hover {
+            color: #b0b0b0;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .tabelas-container {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+        
+    </style>
+</head>
+<body>
+  <header>
+    <div class="titulo-menu">
+      <h1>playglobinho | </h1>
+      <nav>
+        <ul>
+          <li><a href="inicio.html">Inicio</a></li>
+          <li><a href="agora.html">Agora</a></li>
+          <li><a href="meuplayglobinho.html">Meu Playglobinho</a></li>
+          <li><a href="catalogo.html">Catalogo</a></li>
+          <li><a href="assine.html">Assine</a></li>
+          
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+   <div class="carrossel">
+    <input type="radio" name="slide" id="s1" checked />
+    <input type="radio" name="slide" id="s2" />
+    <input type="radio" name="slide" id="s3" />
+    <input type="radio" name="slide" id="s4" />
+
+    <div class="slides">
+      <div class="slide"><img src="IMG/O filme Ma.png" alt="Imagem 1" /></div>
+      <div class="slide"><img src="IMG/dona de mim.png" alt="Imagem 2" /></div>
+      <div class="slide"><img src="IMG/Jornal.png" alt="Imagem 3" /></div>
+      <div class="slide"><img src="IMG/Os residentes..png" alt="Imagem 4" /></div>
+    </div>
+
+    <div class="navegacao">
+      <label for="s1"></label>
+      <label for="s2"></label>
+      <label for="s3"></label>
+      <label for="s4"></label>
+    </div>
+  </div>
+
+  <h2>Novelas, séries, filmes, esportes ao vivo, TV Globo e mais!</h2>
+
+  <div class="tabelas-container">
+      <table>
+          
+          <tr><td><strong>PlayGlobinho</strong></td></tr>
+          <tr><td>Assinatura Padrão</td></tr>
+          <tr>
+              <td>
+                  <ul>
+                      <li>Acesso a episódios recentes e vídeos sob demanda.</li>
+                      <li>Conteúdo exclusivo, como trailers e clipes rápidos.</li>
+                      <li>Flexibilidade de cancelamento a qualquer momento.</li>
+                      <li>Suporte básico por e-mail.</li>
+                  </ul>
+              </td>
+          </tr>
+          <tr><td>R$ 159,99/mês</td></tr>
+          <tr><td style="text-align: center;"><a href="formularioindex.html"><button>Assinar</button></td></tr></a>
+      </table>
+      <table>
+          <tr><td><strong>PlayGlobinho</strong></td></tr>
+          <tr><td>Assinatura Avançada</td></tr>
+          <tr>
+              <td>
+                  <ul>
+                      <li>Acesso completo ao catálogo, incluindo episódios antigos.</li>
+                      <li>Conteúdo exclusivo antecipado e bastidores.</li>
+                      <li>Transmissões ao vivo e downloads offline.</li>
+                      <li>Qualidade de vídeo em HD/4K e suporte prioritário.</li>
+                      <li>Descontos exclusivos em produtos oficiais.</li>
+                  </ul>
+              </td>
+          </tr>
+          <tr><td>R$ 249,99/mês</td></tr>
+          <tr><td style="text-align: center;"><a href="formularioindex.html"><button>Assinar</button></td></tr></a>
+      </table>
+  </div>
+
+  <footer>
+      &copy; 2025 PlayGlobinho. Assine já aqui. | 
+      <a href="#">Termos de Uso</a> | 
+      <a href="#">Privacidade</a>
+  </footer>
+</body>
+</html>

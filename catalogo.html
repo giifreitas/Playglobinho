@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <title>PlayGlobinho</title>
+    <link rel="icon" href="IMG/png-transparent-logo-television-show-rede-globo-tvtag-others-television-monochrome-black.png" type="image/x-icon" />
+    <style>
+        body {
+            background-color: rgb(0, 51, 71);
+            margin: 0;
+            padding: 0;
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+            color: #06243d;
+        }
+
+        header {
+            background-color: #000000;
+            padding: 10px 20px;
+        }
+
+        .titulo-menu {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            color: #ffffff;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+
+        h3 {
+            text-align: center;
+            margin-top: 60px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #003d75;
+            padding-bottom: 6px;
+            font-weight: 700;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            margin: 0;
+            padding: 0;
+            gap: 15px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #ffffff;
+            font-weight: bold;
+        }
+
+        nav ul li a:hover {
+            color: #b0b0b0;
+        }
+
+        .assine-btn {
+            background-color: #00a2ff;
+            color: white;
+            padding: 10px 20px;
+            justify-content: space-between;
+            font-weight: bold;
+            border-radius: 5px;
+            text-decoration: none;
+            text-align: center;
+            margin-left: 1000px;
+        }
+
+        .assine-btn:hover {
+            background-color: #7cd0df;
+        }
+
+        main.content {
+            max-width: 1100px;
+            margin: 40px auto 60px auto;
+            padding: 0 20px;
+        }
+
+        .category-section {
+            background-color: #ffffff;
+            border-radius: 12px;
+            padding: 30px 50px;
+            margin-bottom: 50px;
+        }
+
+        /* Container flex para alinhar imagens e permitir múltiplas linhas */
+        .channels-container,
+        .partner-container,
+        .categories-container,
+        .categories-containerr {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+        }
+
+        /* Tamanhos das imagens para cada grupo */
+        .channels-container img {
+            height: 140px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: border 0.3s ease;
+            border: 3px solid transparent;
+        }
+
+        .partner-container img {
+            height: 270px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: border 0.3s ease;
+            border: 3px solid transparent;
+        }
+
+        .categories-container img,
+        .categories-containerr img {
+            height: 120px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: border 0.3s ease;
+            border: 3px solid transparent;
+        }
+
+        /* Hover efeitos nas imagens - só borda branca, sem levantar */
+        .channels-container img:hover,
+        .partner-container img:hover,
+        .categories-container img:hover,
+        .categories-containerr img:hover {
+            border: 3px solid rgb(0, 130, 182);
+            margin: 0;
+            transform: none;
+        }
+
+        /* Deixar as duas divs de categorias lado a lado com wrap para responsividade */
+        .categories-container,
+        .categories-containerr {
+            justify-content: center;
+        }
+
+        /* Rodapé */
+        footer {
+            background-color: #000000;
+            color: #ffffff;
+            text-align: center;
+            padding: 20px 10px;
+            margin-top: 40px;
+            font-size: 14px;
+            border-top: 1px solid #333;
+        }
+
+        footer a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 0 5px;
+        }
+
+        footer a:hover {
+            color: #b0b0b0;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="titulo-menu">
+            <h1>playglobinho | </h1>
+            <nav>
+                <ul>
+                    <li><a href="inicio.html">Inicio</a></li>
+                    <li><a href="agora.html">Agora</a></li>
+                    <li><a href="meuplayglobinho.html">Meu Playglobinho</a></li>
+                    <li><a href="catalogo.html">Catalogo</a></li>
+                    <li><a href="assine.html">Assine</a></li>
+                </ul>
+            </nav>
+             <a href="assine.html" class="assine-btn">Assine Já</a>
+        </div>
+    </header>
+
+    <main class="content">
+        <!-- Canais -->
+        <section class="category-section">
+            <h3>Canais</h3>
+            <div class="channels-container">
+                <img src="IMG/multshow..png" alt="Canal 3" />
+                <img src="IMG/sporttv..webp" alt="Canal 5" />
+                <img src="IMG/globo..jpg" alt="Canal 7" />
+                
+                <img src="IMG/Captura de tela 2025-09-26 131153.png" alt="Canal 4" />
+                <img src="IMG/Captura de tela 2025-09-26 111307.png" alt="Canal 2" />
+                <img src="IMG/Captura de tela 2025-09-26 111335.png" alt="Canal 6" />
+            </div>
+        </section>
+
+        <!-- Infantis mais Assistidos -->
+        <section class="category-section">
+            <h3>Infantis mais Assistidos</h3>
+            <div class="partner-container">
+                <img src="IMG/detetives-do-pedio-azul-t20-poster-safe.avif" alt="Parceiro 1" />
+                <img src="IMG/galinha-pintadinha-poster.webp" alt="Parceiro 2" />
+                <img src="IMG/miraculous-t6-poster-safe.avif" alt="Parceiro 3" />
+                <img src="IMG/turma-da-monica-serie-poster.avif" alt="Parceiro 4" />
+            </div>
+        </section>
+
+        <!-- Categorias (juntas no mesmo quadrado) -->
+        <section class="category-section">
+            <h3>Categorias</h3>
+            <div class="categories-container">
+                <img src="IMG/series.canva....png" alt="Séries" />
+                <img src="IMG/realities.canva....png" alt="Realities" />
+                <img src="IMG/docu.canva....png" alt="Documentários" />
+                <img src="IMG/novelas.canva....png" alt="Novelas" />
+            </div>
+            <div class="categories-containerr" style="margin-top: 25px;">
+                <img src="IMG/infant.canva...png" alt="Infantil" />
+                <img src="IMG/noti.canva....png" alt="Notícias" />
+                <img src="IMG/esportes.canvaaaaa.png" alt="Esportes" />
+                <img src="IMG/filme.canva...png" alt="Filmes" />
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        &copy; 2025 PlayGlobinho. Todos os direitos reservados. | 
+        <a href="#">Termos de Uso</a> | 
+        <a href="#">Privacidade</a>
+    </footer>
+</body>
+</html>

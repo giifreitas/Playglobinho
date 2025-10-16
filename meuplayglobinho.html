@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>PlayGlobinho</title>
+  <link rel="icon" href="IMG/png-transparent-logo-television-show-rede-globo-tvtag-others-television-monochrome-black.png" type="image/x-icon" />
+
+  <style>
+    body {
+      background-color: #003347;
+      margin: 0;
+      padding: 0;
+      font-family: Verdana, Geneva, Tahoma, sans-serif;
+    }
+
+    header {
+      background-color: #000000;
+      padding: 10px 20px;
+      margin-bottom: 20px;
+    }
+
+    .titulo-menu {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      color: #ffffff;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 24px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      margin: 0;
+      padding: 0;
+      gap: 15px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #ffffff;
+      font-weight: bold;
+    }
+
+    nav ul li a:hover {
+      color: #797c7e;
+    }
+
+    .assine-btn {
+      background-color: #00a2ff;
+      color: white;
+      padding: 10px 20px;
+      justify-content: space-between;
+      font-weight: bold;
+      border-radius: 5px;
+      text-decoration: none;
+      text-align: center;
+      margin-left: 1000px;
+    }
+
+    .assine-btn:hover {
+      background-color: #7cd0df;
+    }
+
+    .carrossel {
+      width: 1100px;
+      height: 650px;
+      margin: 0 auto 40px auto;
+      position: relative;
+      overflow: hidden;
+      border-radius: 4px;
+      box-shadow: 0 4px 10px #00a2ff;
+    }
+
+    input[type="radio"] {
+      display: none;
+    }
+
+    .slides {
+      display: flex;
+      width: 500%;
+      height: 100%;
+      transition: transform 0.5s ease;
+    }
+
+    .slide {
+      width: 20%;
+      flex-shrink: 0;
+    }
+
+    .slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    #s1:checked ~ .slides {
+      transform: translateX(0%);
+    }
+
+    #s2:checked ~ .slides {
+      transform: translateX(-20%);
+    }
+
+    #s3:checked ~ .slides {
+      transform: translateX(-40%);
+    }
+
+    .navegacao {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 8px;
+    }
+
+    .navegacao label {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.453);
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 0 3px rgba(0,0,0,0.5);
+    }
+
+    #s1:checked ~ .navegacao label[for="s1"],
+    #s2:checked ~ .navegacao label[for="s2"],
+    #s3:checked ~ .navegacao label[for="s3"] {
+      background: #fff;
+    }
+
+    .minha-lista, .continuar-assistindo-text, .pra-voce {
+      font-size: 20px;
+      color: white;
+      font-weight: bold;
+      margin: 20px;
+      display: flex;
+      align-items: center;
+    }
+
+    .carrossel-horizontal {
+      overflow-x: auto;
+      white-space: nowrap;
+      scroll-behavior: smooth;
+      padding: 0 20px 20px 20px;
+    }
+
+    .carrossel-horizontal::-webkit-scrollbar {
+      height: 8px;
+    }
+
+    .carrossel-horizontal::-webkit-scrollbar-thumb {
+      background-color: #555;
+      border-radius: 10px;
+    }
+
+    .carrossel-horizontal img {
+      display: inline-block;
+      margin-right: 20px;
+      border-radius: 17px;
+      border: 4px solid transparent;
+      transition: border 0.3s ease;
+      cursor: pointer;
+    }
+
+    .carrossel-horizontal img:hover {
+      border-color: white;
+    }
+
+    .titulo-criancas {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      margin: 0 20px;
+      color: #ffffff;
+    }
+
+    .titulo-criancas a {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .titulo-criancas a:hover {
+      color: #747474;
+    }
+
+    footer {
+      background-color: #000000;
+      color: #ffffff;
+      text-align: center;
+      padding: 20px 10px;
+      margin-top: 40px;
+      font-size: 14px;
+      border-top: 1px solid #333;
+    }
+
+    footer a {
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: bold;
+      margin: 0 5px;
+    }
+
+    footer a:hover {
+      color: #b0b0b0;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="titulo-menu">
+      <h1>playglobinho | </h1>
+      <nav>
+        <ul>
+          <li><a href="inicio.html">Inicio</a></li>
+          <li><a href="agora.html">Agora</a></li>
+          <li><a href="meuplayglobinho.html">Meu Playglobinho</a></li>
+          <li><a href="catalogo.html">Catalogo</a></li>
+          <li><a href="assine.html">Assine</a></li>
+        </ul>
+      </nav>
+      <a href="assine.html" class="assine-btn">Assine Já</a>
+    </div>
+  </header>
+
+  <div class="carrossel">
+    <input type="radio" name="slide" id="s1" checked />
+    <input type="radio" name="slide" id="s2" />
+    <input type="radio" name="slide" id="s3" />
+
+    <div class="slides">
+      <div class="slide"><img src="IMG/Gostoss9.png" alt="Imagem 1" /></div>
+      <div class="slide"><img src="IMG/carrosel (1).png" alt="Imagem 2" /></div>
+      <div class="slide"><img src="IMG/carrosel (2).png" alt="Imagem 3" /></div>
+    </div>
+
+    <div class="navegacao">
+      <label for="s1"></label>
+      <label for="s2"></label>
+      <label for="s3"></label>
+    </div>
+  </div>
+
+  <div class="titulo-criancas">
+    <a href="#">Ver mais >>>;</a>
+  </div>
+
+ <div class="minha-lista">Minha Lista</div>
+  <div class="carrossel-horizontal">
+    <img src="IMG/sag.png" alt="After" width="230px">
+    <img src="IMG/ala.png" alt="Aladdin" width="230px">
+    <img src="IMG/mara.png" alt="Mulher Maravilha" width="230px">
+    <img src="IMG/to rica.png" alt="Tô Rica" width="230px">
+    <img src="IMG/sa.png" alt="Através da minha janela" width="230px">
+    <img src="IMG/sa1.png" alt="Bird Box" width="230px">
+    <img src="IMG/sa2.png" alt="Como eu era antes de você" width="230px">
+    <img src="IMG/sa3.png" alt="Culpa Sua" width="230px">
+  </div>
+  
+  <div class="titulo-criancas">
+    <a href="#">Ver mais >>>;</a>
+  </div>
+
+ <div class="continuar-assistindo-text">Continuar Assistindo</div>
+
+<div class="carrossel-horizontal">
+    <img src="IMG/Um Dia.png" alt="Um Dia" width="360px" height="210px">
+    <img src="IMG/O Verão que Mudou Minha Vida.png" alt="O Verão que Mudou Minha Vida" width="360px" height="210px">
+    <img src="IMG/The 100.png" alt="The 100" width="360px" height="210px">
+</div>
+
+
+  <div class="titulo-criancas">
+    <a href="#">Ver mais &gt;&gt;&gt;</a>
+  </div>
+
+  <div class="pra-voce">Pra você</div>
+  <div class="carrossel-horizontal">
+    <img src="IMG/Pra voce.png" alt="Minha mãe é uma peça" width="220px">
+    <img src="IMG/Pra voce (1).png" alt="A grande familia" width="220px">
+    <img src="IMG/Pra voce (2).png" alt="Sítio do Picapau amarelo" width="220px">
+    <img src="IMG/Pra voce (3).png" alt="Fallen" width="220px">
+    <img src="IMG/Pra voce (4).png" alt="Fala sério mãe" width="220px">
+    <img src="IMG/Pra voce (5).png" alt="Os farofeiros" width="220px">
+    <img src="IMG/Pra voce (6).png" alt="A5 Five" width="220px">
+    <img src="IMG/Pra voce (7).png" alt="O verão que mudou minha vida" width="220px">
+  </div>
+
+  <footer>
+    &copy; 2025 PlayGlobinho. Todos os direitos reservados. |
+    <a href="#">Termos de Uso</a> |
+    <a href="#">Privacidade</a>
+  </footer>
+</body>
+</html>

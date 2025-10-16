@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PlayGlobinho</title>
+  <link rel="icon" href="IMG/png-transparent-logo-television-show-rede-globo-tvtag-others-television-monochrome-black.png" type="image/x-icon" />
+  <style>
+    * { 
+      box-sizing: border-box; 
+      margin: 0; 
+      padding: 0; 
+    }
+    body { 
+      background-color: #003347;
+      font-family: Verdana, Geneva, Tahoma, sans-serif; 
+    }
+    header { 
+      background-color: #000; 
+      padding: 10px 20px; 
+      margin-bottom: 20px; 
+    }
+    .titulo-menu { 
+      display: flex; 
+      align-items: center; 
+      gap: 20px; 
+      color: #fff; 
+    }
+    h1 { 
+      margin: 0; 
+      font-size: 24px; 
+    }
+    nav ul { 
+      list-style: none; 
+      display: flex; 
+      margin: 0; 
+      padding: 0; 
+      gap: 15px; 
+    }
+    nav ul li a { 
+      text-decoration: none; 
+      color: #fff; 
+      font-weight: bold; 
+    }
+    nav ul li a:hover { 
+      color: #797c7e; 
+    }
+    .assine-btn {
+      background-color: #00a2ff;
+      color: white;
+      padding: 10px 20px;
+      justify-content: space-between;
+      font-weight: bold;
+      border-radius: 5px;
+      text-decoration: none;
+      text-align: center;
+      margin-left: 1000px;
+    }
+    .assine-btn:hover {
+      background-color: #7cd0df;
+    }
+
+    .carrossel { 
+      width: 1300px; 
+      height: 650px; 
+      margin: 0 auto 40px auto; 
+      position: relative; 
+      overflow: hidden; 
+      border-radius: 4px; 
+      box-shadow: 0 4px 10px #00a2ff;
+    }
+    input[type="radio"] { 
+      display: none; 
+    }
+    .slides { 
+      display: flex; 
+      width: 500%; 
+      height: 100%; 
+      transition: transform 0.5s ease; 
+    }
+    .slide { 
+      width: 20%; 
+      flex-shrink: 0; 
+    }
+    .slide img { 
+      width: 100%; 
+      height: 100%; 
+
+      object-fit: cover; 
+      object-position: center; 
+    }
+    #s1:checked ~ .slides { 
+      transform: translateX(0%); 
+    }
+    #s2:checked ~ .slides { 
+      transform: translateX(-20%); 
+    }
+    #s3:checked ~ .slides { 
+      transform: translateX(-40%); 
+    }
+    #s4:checked ~ .slides { 
+      transform: translateX(-60%); 
+    }
+    .navegacao { 
+      position: absolute; 
+      bottom: 10px; 
+      left: 50%; 
+      transform: translateX(-50%); 
+      display: flex; 
+      gap: 8px; 
+    }
+    .navegacao label { 
+      width: 12px; 
+      height: 12px; 
+      border-radius: 50%; 
+      background: rgba(255,255,255,0.453); 
+      cursor: pointer; 
+      transition: 0.3s; 
+      box-shadow: 0 0 3px rgba(0,0,0,0.5); 
+    }
+    #s1:checked ~ .navegacao label[for="s1"], 
+    #s2:checked ~ .navegacao label[for="s2"], 
+    #s3:checked ~ .navegacao label[for="s3"], 
+    #s4:checked ~ .navegacao label[for="s4"] { 
+      background: #fff; 
+    }
+    .titulo-vermais, 
+    .titulo-vivo, 
+    .titulo-criancas { 
+      display:flex; 
+      justify-content: space-between; 
+      align-items:center; 
+      margin:0 20px; 
+    }
+    .titulo-vermais h3, 
+    .titulo-vivo h3, 
+    .titulo-criancas h3{ 
+      color:#ffffff; 
+      font-size:24px; 
+      margin:0; 
+    }
+    .titulo-vermais a, 
+    .titulo-vivo a, 
+    .titulo-criancas a { 
+      color:#fff; 
+      text-decoration:none; 
+      font-size:14px; 
+      font-weight:bold; 
+    }
+    .titulo-vermais a:hover, 
+    .titulo-vivo a:hover, 
+    .titulo-criancas a:hover { 
+      color:#797c7e; 
+    }
+    .tabela, 
+    .tabelavivo, 
+    .tabelacriancas { 
+      margin-top:20px; 
+      border-collapse:collapse; 
+      width:90%; 
+      padding:0 30px; 
+    }
+    .tabela td, 
+    .tabelavivo td, 
+    .tabelacriancas td { 
+      padding:10px; 
+      text-align:center; 
+    }
+    .tabela img { 
+      width:320px; 
+      height:auto; 
+      border-radius:8px; 
+      object-fit:cover; 
+      transition: border 0.3s ease; 
+    }
+    .tabelavivo img { 
+      width:320px; 
+      height:auto; 
+      border-radius:17px; 
+      object-fit:cover; 
+      transition: border 0.3s ease; 
+    }
+    .tabelacriancas img { 
+      width:230px; 
+      height:auto; 
+      border-radius:17px; 
+      object-fit:cover; 
+      transition: border 0.3s ease; 
+    }
+    img:hover { 
+      border: none; 
+      outline: 5px solid white; 
+      transition: outline 0.3s ease; 
+    }
+    .slide img { 
+      width: 100%; 
+      height: 100%; 
+      object-fit: cover; 
+      object-position: center; 
+    }
+     /* 🔹 Rodapé */
+        footer {
+            background-color: #000000;
+            color: #ffffff;
+            text-align: center;
+            padding: 20px 10px;
+            margin-top: 40px;
+            font-size: 14px;
+            border-top: 1px solid #333;
+        }
+        footer a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 0 5px;
+        }
+        footer a:hover {
+            color: #b0b0b0;
+        }
+        .overlay-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .overlay-container img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px; 
+            transition: transform 0.3s ease;
+        }
+
+.overlay-container:hover img {
+    transform: scale(1.05);  
+}
+
+.overlay-text {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.6); 
+    color: white;
+    font-size: 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    border-radius: 8px; 
+}
+
+.overlay-container:hover .overlay-text {
+    opacity: 1;  
+}
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="titulo-menu">
+      <h1>playglobinho | </h1>
+      <nav>
+        <ul>
+          <li><a href="inicio.html">Inicio</a></li>
+          <li><a href="agora.html">Agora</a></li>
+          <li><a href="meuplayglobinho.html">Meu Playglobinho</a></li>
+          <li><a href="catalogo.html">Catalogo</a></li>
+          <li><a href="assine.html">Assine</a></li>
+          
+        </ul>
+      </nav>
+       <a href="assine.html" class="assine-btn">Assine Já</a>
+    </div>
+  </header>
+
+  <div class="carrossel">
+    <input type="radio" name="slide" id="s1" checked />
+    <input type="radio" name="slide" id="s2" />
+    <input type="radio" name="slide" id="s3" />
+    <input type="radio" name="slide" id="s4" />
+
+    <div class="slides">
+      <div class="slide"><img src="IMG/Gostosasl.png" alt="Imagem 1" /></div>
+      <div class="slide"><img src="IMG/Gostoss9.png" alt="Imagem 2" /></div>
+      <div class="slide"><img src="IMG/Jornal.png" alt="Imagem 3" /></div>
+      <div class="slide"><img src="IMG/Os residentes..png" alt="Imagem 4" /></div>
+    </div>
+
+    <div class="navegacao">
+      <label for="s1"></label>
+      <label for="s2"></label>
+      <label for="s3"></label>
+      <label for="s4"></label>
+    </div>
+  </div>
+
+  <div class="titulo-vermais">
+    <h3>Para ver de graça</h3>
+    <a href="#">Ver mais >>> </a>
+  </div>
+
+  <table class="tabela">
+    <tr>
+        <td>
+            <div class="overlay-container">
+                <img src="IMG/2022-3192-a-grande-familia-poster.avif" alt="A Grande Família" />
+                <div class="overlay-text">Descrição: Uma das comédias mais queridas da TV brasileira.</div>
+            </div>
+        </td>
+        <td>
+            <div class="overlay-container">
+                <img src="IMG/2024-4109-montecristo-poster.avif" alt="Montecristo" />
+                <div class="overlay-text">Descrição: Um clássico de mistério e vingança.</div>
+            </div>
+        </td>
+        <td>
+            <div class="overlay-container">
+                <img src="IMG/2024-4346-evil-contatos-sobrenaturais-t4-poster.avif" alt="Evil T4" />
+                <div class="overlay-text">Descrição: A temporada final de Evil, cheia de mistério e suspense.</div>
+            </div>
+        </td>
+        <td>
+            <div class="overlay-container">
+                <img src="IMG/2024-4530-toma-la-da-ca-poster.avif" alt="Toma Lá, Dá Cá" />
+                <div class="overlay-text">Descrição: Uma série de comédia sobre relações familiares e amizade.</div>
+            </div>
+        </td>
+        <td>
+            <div class="overlay-container">
+                <img src="IMG/2024-4722-vale-tudo-poster.avif" alt="Vale Tudo" />
+                <div class="overlay-text">Descrição: Um drama envolvente sobre a busca por poder.</div>
+            </div>
+        </td>
+        <td>
+            <div class="overlay-container">
+                <img src="IMG/2024-4162-conversa-com-bial-poster.avif" alt="Conversa com Bial" />
+                <div class="overlay-text">Descrição: Programa de entrevistas com grandes nomes da cultura.</div>
+            </div>
+        </td>
+        <td>
+            <div class="overlay-container">
+                <img src="IMG/2025-loucos-por-novela-t1-poster.avif" alt="Loucos por Novela" />
+                <div class="overlay-text">Descrição: O mundo das novelas brasileiras em uma série de bastidores.</div>
+            </div>
+        </td>
+        <td>
+            <div class="overlay-container">
+                <img src="IMG/2025-4791-expedicao-rio-poster.avif" alt="Expedição Rio" />
+                <div class="overlay-text">Descrição: Uma jornada fascinante pelo Rio de Janeiro.</div>
+            </div>
+        </td>
+        <td>
+    </tr>
+</table>
+
+
+  <div class="titulo-vivo">
+    <h3>Assista agora AO VIVO</h3>
+  </div>
+
+  <table class="tabelavivo">
+    <tr>
+      <td><img src="IMG/gev.png" alt="Ge ao vivo" /></td>
+      <td><img src="IMG/malhacao.png" alt="Malhação ao vivo" /></td>
+      <td><img src="IMG/programa.png" alt="Programa" /></td>
+      <td><img src="IMG/dpa.png" alt="Dpa" /></td>
+      <td><img src="IMG/cbn.png" alt="CBN vivo" /></td>
+      <td><img src="IMG/futura.png" alt="Futura" /></td>
+    </tr>
+  </table>
+
+  <div class="titulo-criancas">
+    <h3>De Graça Para Crianças</h3>
+    <a href="#">Ver mais >>> </a>
+  </div>
+
+
+  <table class="tabelacriancas">
+    <tr>
+      <td><img src="IMG/Arca-poster.avif" alt="Arca de Noé" /></td>
+      <td><img src="IMG/detetives-do-pedio-azul-t20-poster-safe.avif" alt="DPA" /></td>
+      <td><img src="IMG/galinha-pintadinha-poster.webp" alt="Galinha Pintadinha" /></td>
+      <td><img src="IMG/madagascar-3-poster.webp" alt="Madagascar" /></td>
+      <td><a href="miraculos.html"><img src="IMG/miraculous-t6-poster-safe.avif" alt="Miraculos" /></a></td>
+      <td><img src="IMG/tuiga-poster.webp" alt="Tuiga" /></td>
+       <td><img src="IMG/turma-da-monica-serie-poster.avif" alt="Monica" /></td>
+      <td><img src="IMG/2021-2223-meu-amigaozao-poster.webp" alt="Meu Amigaozão" /></td>
+    </tr>
+  </table>
+
+    <!-- 🔹 Rodapé -->
+    <footer>
+        &copy; 2025 PlayGlobinho. Todos os direitos reservados. | 
+        <a href="#">Termos de Uso</a> | 
+        <a href="#">Privacidade</a>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,83 @@
+body {
+      font-family: Arial, sans-serif;
+      background: #f0f0f0;
+      padding: 40px;
+      text-align: center;
+    }
+
+    h2 {
+      color: #333;
+    }
+
+    /* ========== EFEITO 1: SOBREPOSIÇÃO AO PASSAR O MOUSE ========== */
+
+    .overlay-container {
+      position: relative;
+      width: 300px;
+      margin: 20px auto;
+    }
+
+    .overlay-container img {
+      width: 100%;
+      border-radius: 10px;
+      display: block;
+    }
+
+    .overlay-text {
+      position: absolute;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.6);
+      color: white;
+      width: 100%;
+      padding: 10px;
+      text-align: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      border-radius: 0 0 10px 10px;
+    }
+
+    .overlay-container:hover .overlay-text {
+      opacity: 1;
+    }
+
+    /* ========== EFEITO 2: EXPANSÃO AO CLICAR USANDO CHECKBOX ========== */
+
+    .expandable-container {
+      width: 300px;
+      margin: 40px auto;
+    }
+
+    input[type="checkbox"] {
+      display: none;
+    }
+
+    .expand-label {
+      display: block;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .expand-label img {
+      width: 100%;
+      border-radius: 10px;
+      transition: transform 0.3s ease;
+    }
+
+    .expand-description {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.5s ease;
+      background: #fff;
+      padding: 0 10px;
+      border-radius: 0 0 10px 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+
+    input[type="checkbox"]:checked + .expand-label img {
+      transform: scale(1.1);
+    }
+
+    input[type="checkbox"]:checked + .expand-label + .expand-description {
+      max-height: 150px;
+      padding: 10px;
+    }
